@@ -1,22 +1,22 @@
-﻿# Module Académique : Fondamentaux de l'Infrastructure Windows Server 2016
+# Windows Server 2016 : installation, stockage et calcul
 
-## Vue d'ensemble
-Ressource dediee au parcours Windows Server 2016 : installation, stockage et virtualisation.
+Cours de préparation à l'examen 70-740 : déployer des serveurs Windows Server 2016, gérer le stockage, virtualiser avec Hyper-V et assurer la haute disponibilité.
 
-## Positionnement
-- Categorie : Repository technique
-- Role : ressource publiee dans l'ecosysteme Github-Nouveau-Modele, avec une structure HTML harmonisee.
-- Publication cible : [https://sugira-yannick.github.io/MCSA-70-740-Windows-Server-2016](https://sugira-yannick.github.io/MCSA-70-740-Windows-Server-2016)
+**Lire le cours :** https://sugira-yannick.github.io/MCSA-70-740-Windows-Server-2016/
 
-## Contenu
-- Structure : 1 fichier(s) HTML au niveau du repository.
-- Point d'entree principal : index.html quand il est present.
-- Objectif : proposer un contenu lisible, utile et professionnel pour la pedagogie, la reference technique et la valorisation du parcours.
+## Au programme
 
-## Utilisation
-1. Ouvrir la version publiee via GitHub Pages.
-2. Parcourir les sections HTML selon le besoin : apprentissage, revision, demonstration ou consultation rapide.
-3. Revenir au portail principal pour naviguer vers les autres repositories.
+- Live Migration Hyper-V, disques VHD / VHDX
+- Cluster de basculement et quorum dynamique
+- SMB 3.1.1, iSCSI, Storage Replica
+- Déploiement avec WDS et MDT, mises à jour avec WSUS
+- PowerShell DSC pour la configuration déclarative
+- Ouverture vers Azure Stack HCI, conteneurs et comparaison Hyper-V / vSphere
 
-## Intention
-Ce repository fait partie d'un ensemble plus large consacre a l'administration systeme et reseau, a la securite, au cloud hybride et aux pratiques DevOps. Le but est de construire une presence web claire, coherente et credible pour des usages pedagogiques, techniques et recrutement.
+## Organisation
+
+Chaque module suit le même fil : une analogie pour poser le modèle mental, l'architecture, les mécanismes internes pas à pas, les protocoles et outils, les erreurs de raisonnement courantes, la façon d'aborder un incident, puis une synthèse à retenir et des pistes pour aller plus loin.
+
+## Licence
+
+Contenu sous licence [CC BY-NC-SA 4.0](LICENSE) : réutilisation libre en citant la source, sans usage commercial, et partage dans les mêmes conditions.
