@@ -1,3 +1,5 @@
+![MCSA 70-740 · Windows Server 2016](https://repository-images.githubusercontent.com/1198304263/68cf542d-50f4-4b87-89cc-12a22ecdd871)
+
 # Windows Server 2016 : installation, stockage et calcul
 
 Cours de préparation à l'examen 70-740 : déployer des serveurs Windows Server 2016, gérer le stockage, virtualiser avec Hyper-V et assurer la haute disponibilité.
