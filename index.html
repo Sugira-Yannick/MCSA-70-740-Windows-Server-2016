@@ -267,9 +267,10 @@ graph TB
     A[Quorum Dynamique] --> B{Nombre de nœuds pair?}
     B -->|Oui| C[Témoin reçoit un vote]
     B -->|Non| D[Seuls les nœuds votent]
-    C --> E[Cluster tolère perte de n/2 nœuds]
+    C --> E{Majorité des votes présente?}
     D --> E
-    E --> F[Survie du cluster garantie]
+    E -->|Oui| F[Cluster en service]
+    E -->|Non| K[Arrêt du cluster]
     G[Témoins possibles] --> H[Disque partagé]
     G --> I[Partage de fichiers]
     G --> J[Azure Cloud Witness]
@@ -383,7 +384,7 @@ graph TB
                 <p>Un pic de latence disque modéré mais constant peut être un signe faible de début de défaillance d'un disque dans un RAID. Consulter l'observateur d'événements pour les ID 7/9 (disque), utiliser <code>Get-PhysicalDisk | Where-Object HealthStatus -ne 'Healthy'</code> pour identifier le disque problématique et le remplacer proactivement.</p>
                 
                 <h3>Prendre des Décisions sous Contraintes</h3>
-                <p><strong>Scénario</strong> : Migration de VM en production échoue en Live Migration. Diagnostic : vérifier l'activation des migrations dynamiques, la compatibilité processeur. Si la VM est très chargée, utiliser <code>Move-VM -Retries 5</code> pour forcer le processus. Si persiste, solution de repli : Quick Migration (avec interruption de service minime).</p>
+                <p><strong>Scénario</strong> : Migration de VM en production échoue en Live Migration. Diagnostic : vérifier l'activation des migrations dynamiques, la compatibilité processeur. Si la VM est très chargée, activer la compression ou SMB (<code>Set-VMHost -VirtualMachineMigrationPerformanceOption Compression</code>) et relancer la migration à une heure creuse. Si persiste, solution de repli : Quick Migration (avec interruption de service minime).</p>
             </section>
 
             <!-- Section 8: Synthèse -->
@@ -404,7 +405,7 @@ graph TB
 
                 <h3>Équations clés</h3>
                 <div class="equation-box">
-                    <p><strong>Disponibilité = 1 - (MTBF / (MTBF + MTTR))</strong> → Évaluer l'impact d'un basculement.</p>
+                    <p><strong>Disponibilité = MTBF / (MTBF + MTTR)</strong> → Évaluer l'impact d'un basculement.</p>
                     <p><strong>Espace Économisé = (Taille Logique - Taille Physique) / Taille Logique</strong> → ROI de la déduplication.</p>
                     <p><strong>Temps de Migration = (Mémoire Vive × Cycles de Copie) / Bande Passante Réseau</strong> → Estimer une Live Migration.</p>
                     <p><strong>Sécurité = Désactivation SMB1 + Chiffrement TLS + Moindre privilège</strong> → Surface d'attaque réduite.</p>
